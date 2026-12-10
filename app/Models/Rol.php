@@ -9,11 +9,14 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Rol extends Model
 {
     use HasFactory, SoftDeletes;
+
     protected $table = 'roles';
+
     protected $primaryKey = 'id_rol';
+
     protected $fillable = [
         'nombre_rol',
-        'descripcion'
+        'descripcion',
     ];
 
     public function usuarios()
@@ -21,7 +24,11 @@ class Rol extends Model
         return $this->hasMany(Usuario::class, 'id_rol');
     }
 
-    public function permissions(): array{
-        return config('rol.'.$this->nombre_rol, []);
+    public function permissions(): array
+    {
+        return config(
+            'rol.roles.' . $this->nombre_rol,
+            []
+        );
     }
 }

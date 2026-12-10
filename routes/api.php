@@ -17,15 +17,28 @@ use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\VentaController;
 use App\Http\Controllers\AuthController;
 
+// RUTAS DE AUTENTICACIÓN
+Route::prefix('v1/auth')->group(function () {
 
-Route::prefix('/v1/auth')->group(function () {
-       Route::post('/login', [AuthController::class, 'login']);
-       Route::post('/me', [AuthController::class, 'me']);
-       Route::post('/logout', [AuthController::class, 'logout']);
-       Route::post('/refresh', [AuthController::class, 'refresh']);
-       Route::post('/respondWithToken', [AuthController::class, 'respondWithToken']);
+    // Ruta pública: iniciar sesión
+    Route::post('/login', [AuthController::class, 'login']);
+
+    // Rutas protegidas con JWT
+    Route::middleware('auth:api')->group(function () {
+
+        Route::get('/me', [AuthController::class, 'me']);
+
+        Route::post('/logout', [AuthController::class, 'logout']);
+
+        Route::post('/refresh', [AuthController::class, 'refresh']);
+
+    });
+
 });
 
+Route::middleware('auth:api')->group(function () {
+
+    // Aquí van las rutas de los módulos.
 
 
 // ACCESOS
@@ -165,6 +178,8 @@ Route::prefix('/v1/ventas/buscar')->group(function () {
     Route::get('/total/{total}', [VentaController::class, 'findByTotal']);
     Route::get('/estado/{estado}', [VentaController::class, 'findByEstado']);
     Route::get('/usuario/{id_usuario}', [VentaController::class, 'findByIdUsuario']);
+});
+
 });
 
 

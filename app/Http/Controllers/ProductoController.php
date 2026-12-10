@@ -5,9 +5,42 @@ namespace App\Http\Controllers;
 use App\Services\ProductoService;
 use App\Http\Requests\ProductoRequest;
 use Carbon\Carbon;
+use App\Http\Controllers\Concerns\AuthorizesWithPermissions;
+use Illuminate\Routing\Controllers\HasMiddleware;
 
-class ProductoController extends Controller
+class ProductoController extends Controller implements HasMiddleware
 {
+    use AuthorizesWithPermissions;
+
+
+  public static function permissions(): array
+  {
+    return [
+        'index' => 'productos.ver',
+        'show' => 'productos.ver_detalles',
+
+        'store' => 'productos.crear',
+        'update' => 'productos.editar',
+        'destroy' => 'productos.eliminar',
+
+        'findByCodigo' => 'productos.buscar',
+        'findByNombre' => 'productos.buscar',
+        'findByDescripcion' => 'productos.buscar',
+        'findByMarca' => 'productos.buscar',
+        'findByPrecioCompra' => 'productos.buscar',
+        'findByPrecioVenta' => 'productos.buscar',
+        'findByEstado' => 'productos.buscar',
+        'findByCategoria' => 'productos.buscar',
+        'findByProveedor' => 'productos.buscar',
+
+        'findByStockActual' => 'productos.ver_stock',
+        'findByStockMinimo' => 'productos.ver_stock',
+
+        'findByFechaVencimiento' => 'productos.ver_fechas_vencimiento',
+    ];
+  }
+
+
     public function __construct(private ProductoService $productoService)
     {
     }

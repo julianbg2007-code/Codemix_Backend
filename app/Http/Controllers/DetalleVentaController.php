@@ -4,9 +4,33 @@ namespace App\Http\Controllers;
 
 use App\Services\DetalleVentaService;
 use App\Http\Requests\DetalleVentaRequest;
+use App\Http\Controllers\Concerns\AuthorizesWithPermissions;
+use Illuminate\Routing\Controllers\HasMiddleware;
 
-class DetalleVentaController extends Controller
+class DetalleVentaController extends Controller implements HasMiddleware
 {
+    use AuthorizesWithPermissions;
+
+
+  public static function permissions(): array
+  {
+    return [
+        'index' => 'detalle_venta.ver',
+        'show' => 'detalle_venta.ver',
+
+        'store' => 'detalle_venta.crear',
+        'update' => 'detalle_venta.editar',
+        'destroy' => 'detalle_venta.eliminar',
+
+        'findByVenta' => 'detalle_venta.buscar',
+        'findByProducto' => 'detalle_venta.buscar',
+        'findByCantidad' => 'detalle_venta.buscar',
+        'findByPrecioUnitario' => 'detalle_venta.buscar',
+        'findBySubtotal' => 'detalle_venta.buscar',
+    ];
+  }
+
+
     public function __construct(
         private DetalleVentaService $detalleVentaService
     ) {

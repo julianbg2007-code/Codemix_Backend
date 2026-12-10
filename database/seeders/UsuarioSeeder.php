@@ -16,7 +16,7 @@ class UsuarioSeeder extends Seeder
         )->firstOrFail();
 
         $vendedor = Rol::where(
-            'nombre_rol', 'Vendedor'
+            'nombre_rol', 'cajero'
         )->firstOrFail();
 
         $bodeguero = Rol::where(

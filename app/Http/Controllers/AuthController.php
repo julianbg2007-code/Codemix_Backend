@@ -2,73 +2,107 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Models\Usuario;
-use Illuminate\Http\JsonResponse;
 use App\Http\Requests\LoginRequest;
-use Illuminate\Validation\ValidationException;
+use Illuminate\Http\JsonResponse;
 
-class AuthController extends Controller
+class AuthController extends Controller 
 {
+    /**
+     * Iniciar sesión.
+     */
     public function login(LoginRequest $request): JsonResponse
     {
-      
-        if (! $token = auth('api')->attempt($request->validated())) {
-            throw ValidationException::withMessages([
-                'ERROR' => ['Credenciales inválidas.'],
-            ],403);
+        $credentials = [
+            'email' => $request->email,
+            'password' => $request->password,
+            'estado' => 'activo',
+        ];
+
+        if (!$token = auth('api')->attempt($credentials)) {
+            return response()->json([
+                'message' => 'Credenciales incorrectas o usuario inactivo.',
+            ], 401);
         }
 
         return $this->respondWithToken($token);
     }
 
+    /**
+     * Consultar el usuario autenticado.
+     */
     public function me(): JsonResponse
     {
-        $user = auth('api')->user()->load('rol');
+        $user = auth('api')->user();
 
-        if(!$user)
-         {
+        if (!$user) {
             return response()->json([
-            'message' => 'Usuario no encontrado'
-        ],403);
-            }
+                'message' => 'Usuario no encontrado.',
+            ], 404);
+        }
+
+        $user->load('rol');
 
         return response()->json([
-            'user' => $user,
+            'user' => [
+                'id' => $user->id_usuario,
+                'nombre' => $user->nombre,
+                'email' => $user->email,
+                'estado' => $user->estado,
+            ],
+
             'role' => $user->getRolName(),
+
             'permissions' => $user->getPermissions(),
-        ],200);
+
+        ], 200);
     }
 
+    /**
+     * Cerrar sesión.
+     */
     public function logout(): JsonResponse
     {
         auth('api')->logout();
 
         return response()->json([
             'message' => 'Sesión cerrada correctamente.',
-        ],200);
+        ], 200);
     }
 
+    /**
+     * Renovar el token.
+     */
     public function refresh(): JsonResponse
     {
-        return $this->respondWithToken(auth('api')->refresh());
+        $token = auth('api')->refresh();
+
+        return $this->respondWithToken($token);
     }
 
+    /**
+     * Respuesta estándar del token.
+     */
     protected function respondWithToken(string $token): JsonResponse
     {
-        $user = auth('api')->user()->load('rol');
+        $user = auth('api')->user();
+
+        $user->load('rol');
 
         return response()->json([
             'access_token' => $token,
+
             'token_type' => 'bearer',
+
             'expires_in' => auth('api')->factory()->getTTL() * 60,
+
             'user' => [
                 'id' => $user->id_usuario,
-                'name' => $user->nombre,
+                'nombre' => $user->nombre,
                 'email' => $user->email,
                 'role' => $user->getRolName(),
                 'permissions' => $user->getPermissions(),
             ],
-        ],200);
+
+        ], 200);
     }
 }

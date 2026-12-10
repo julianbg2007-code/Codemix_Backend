@@ -4,9 +4,32 @@ namespace App\Http\Controllers;
 
 use App\Services\CategoriaService;
 use App\Http\Requests\CategoriaRequest;
+use App\Http\Controllers\Concerns\AuthorizesWithPermissions;
+use Illuminate\Routing\Controllers\HasMiddleware;
 
-class CategoriaController extends Controller
+class CategoriaController extends Controller implements HasMiddleware
 {
+    use AuthorizesWithPermissions;
+
+
+  public static function permissions(): array
+  {
+    return [
+        'index' => 'categorias.ver',
+        'show' => 'categorias.ver_detalles',
+
+        'store' => 'categorias.crear',
+        'update' => 'categorias.editar',
+        'destroy' => 'categorias.eliminar',
+
+        'findByNombreCategoria' => 'categorias.buscar',
+        'findByDescripcion' => 'categorias.buscar',
+        'findByEstado' => 'categorias.buscar',
+    ];
+  }
+
+
+
     public function __construct(private CategoriaService $categoriaService)
     {
     }

@@ -5,9 +5,32 @@ namespace App\Http\Controllers;
 use App\Services\RecuperacionContrasenaService;
 use App\Http\Requests\RecuperacionContrasenaRequest;
 use Carbon\Carbon;
+use App\Http\Controllers\Concerns\AuthorizesWithPermissions;
+use Illuminate\Routing\Controllers\HasMiddleware;
 
-class RecuperacionContrasenaController extends Controller
+class RecuperacionContrasenaController extends Controller implements HasMiddleware
 {
+    use AuthorizesWithPermissions;
+
+
+  public static function permissions(): array
+  {
+    return [
+        'index' => 'recuperacion_contrasena.ver',
+        'show' => 'recuperacion_contrasena.ver',
+
+        'store' => 'recuperacion_contrasena.solicitar',
+        'update' => 'recuperacion_contrasena.restablecer',
+        'destroy' => 'recuperacion_contrasena.eliminar',
+
+        'findByUsuario' => 'recuperacion_contrasena.ver',
+        'findByCodigo' => 'recuperacion_contrasena.verificar_codigo',
+        'findByFechaExpiracion' => 'recuperacion_contrasena.ver',
+        'findByUsado' => 'recuperacion_contrasena.ver',
+    ];
+  }
+
+
     public function __construct(
         private RecuperacionContrasenaService $recuperacionService
     ) {

@@ -4,9 +4,30 @@ namespace App\Http\Controllers;
 
 use App\Services\CompraService;
 use App\Http\Requests\CompraRequest;
+use App\Http\Controllers\Concerns\AuthorizesWithPermissions;
+use Illuminate\Routing\Controllers\HasMiddleware;
 
-class CompraController extends Controller
+class CompraController extends Controller implements HasMiddleware
 {
+    use AuthorizesWithPermissions;
+
+  public static function permissions(): array
+  {
+    return [
+        'index' => 'compras.ver',
+        'show' => 'compras.ver_detalles',
+
+        'store' => 'compras.crear',
+        'update' => 'compras.editar',
+        'destroy' => 'compras.eliminar',
+
+        'findByTotal' => 'compras.buscar',
+        'findByEstado' => 'compras.buscar',
+        'findByUsuario' => 'compras.buscar',
+        'findByProveedor' => 'compras.buscar',
+    ];
+  }
+
     public function __construct(private CompraService $compraService)
     {
     }

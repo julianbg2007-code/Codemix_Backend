@@ -328,6 +328,9 @@ return [
         'accesos.filtrar_por_ubicacion' => 'Filtrar accesos por ubicación',
         'accesos.filtrar_por_fecha' => 'Filtrar accesos por fecha',
         'accesos.filtrar_por_estado' => 'Filtrar accesos por estado',
+        'accesos.crear' => 'Registrar accesos',
+        'accesos.editar' => 'Actualizar registros de acceso',
+        'accesos.eliminar' => 'Eliminar registros de acceso',
 
         // Configuración
         'configuracion.ver' => 'Consultar la configuración del sistema',
