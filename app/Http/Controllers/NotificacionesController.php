@@ -5,9 +5,35 @@ namespace App\Http\Controllers;
 use App\Services\NotificacionService;
 use App\Http\Requests\NotificacionRequest;
 use Carbon\Carbon;
+use App\Http\Controllers\Concerns\AuthorizesWithPermissions;
+use Illuminate\Routing\Controllers\HasMiddleware;
 
-class NotificacionesController extends Controller
+class NotificacionesController extends Controller implements HasMiddleware
 {
+    use AuthorizesWithPermissions;
+
+
+  public static function permissions(): array
+  {
+    return [
+        'index' => 'notificaciones.ver',
+        'show' => 'notificaciones.ver',
+
+        'store' => 'notificaciones.crear',
+        'update' => 'notificaciones.editar',
+        'destroy' => 'notificaciones.eliminar',
+
+        'findByIdUsuario' => 'notificaciones.ver',
+        'findByTitulo' => 'notificaciones.ver',
+        'findByMensaje' => 'notificaciones.ver',
+        'findByLeido' => 'notificaciones.ver',
+        'findByIdProducto' => 'notificaciones.ver',
+        'findByFecha' => 'notificaciones.ver',
+        'findByTipoAlerta' => 'notificaciones.ver',
+    ];
+  }
+
+
     public function __construct(
         private NotificacionService $notificacionService
     ) {

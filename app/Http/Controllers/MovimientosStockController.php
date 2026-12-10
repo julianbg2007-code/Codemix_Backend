@@ -4,9 +4,38 @@ namespace App\Http\Controllers;
 
 use App\Services\MovimientoStockService;
 use App\Http\Requests\MovimientoStockRequest;
+use App\Http\Controllers\Concerns\AuthorizesWithPermissions;
+use Illuminate\Routing\Controllers\HasMiddleware;
 
-class MovimientosStockController extends Controller
+class MovimientosStockController extends Controller implements HasMiddleware
 {
+    use AuthorizesWithPermissions;
+    
+    
+  public static function permissions(): array
+  {
+    return [
+        'index' => 'movimientos_stock.ver',
+        'show' => 'movimientos_stock.ver_detalles',
+
+        'store' => 'movimientos_stock.crear',
+        'update' => 'movimientos_stock.editar',
+        'destroy' => 'movimientos_stock.eliminar',
+
+        'findByProducto' => 'movimientos_stock.buscar',
+        'findByUsuario' => 'movimientos_stock.buscar',
+        'findByProveedor' => 'movimientos_stock.buscar',
+        'findByCompra' => 'movimientos_stock.buscar',
+        'findByVenta' => 'movimientos_stock.buscar',
+        'findByTipoMovimiento' => 'movimientos_stock.buscar',
+        'findByCantidad' => 'movimientos_stock.buscar',
+        'findByStockAntes' => 'movimientos_stock.buscar',
+        'findByStockDespues' => 'movimientos_stock.buscar',
+        'findByMotivo' => 'movimientos_stock.buscar',
+    ];
+  }
+
+
     public function __construct(
         private MovimientoStockService $movimientoStockService
     ) {

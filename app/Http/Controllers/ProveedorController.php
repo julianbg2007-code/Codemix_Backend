@@ -4,9 +4,34 @@ namespace App\Http\Controllers;
 
 use App\Services\ProveedorService;
 use App\Http\Requests\ProveedorRequest;
+use App\Http\Controllers\Concerns\AuthorizesWithPermissions;
+use Illuminate\Routing\Controllers\HasMiddleware;
 
-class ProveedorController extends Controller
+class ProveedorController extends Controller implements HasMiddleware
 {
+    use AuthorizesWithPermissions;
+
+
+   public static function permissions(): array
+   {
+    return [
+        'index' => 'proveedores.ver',
+        'show' => 'proveedores.ver_detalles',
+
+        'store' => 'proveedores.crear',
+        'update' => 'proveedores.editar',
+        'destroy' => 'proveedores.eliminar',
+
+        'findByNombre' => 'proveedores.buscar',
+        'findByContacto' => 'proveedores.buscar',
+        'findByCorreo' => 'proveedores.buscar',
+        'findByTelefono' => 'proveedores.buscar',
+        'findByDireccion' => 'proveedores.buscar',
+        'findByEstado' => 'proveedores.buscar',
+    ];
+  }
+
+
     public function __construct(private ProveedorService $proveedorService)
     {
     }

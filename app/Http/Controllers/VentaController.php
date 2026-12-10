@@ -4,9 +4,34 @@ namespace App\Http\Controllers;
 
 use App\Services\VentaService;
 use App\Http\Requests\VentaRequest;
+use App\Http\Controllers\Concerns\AuthorizesWithPermissions;
+use Illuminate\Routing\Controllers\HasMiddleware;
 
-class VentaController extends Controller
+class VentaController extends Controller implements HasMiddleware
 {
+    use AuthorizesWithPermissions;
+
+
+  public static function permissions(): array
+  {
+    return [
+        'index' => 'ventas.ver',
+        'show' => 'ventas.ver_detalles',
+
+        'store' => 'ventas.crear',
+        'update' => 'ventas.editar',
+        'destroy' => 'ventas.anular',
+
+        'findByNombreFactura' => 'ventas.buscar',
+        'findByDescuento' => 'ventas.buscar',
+        'findByIva' => 'ventas.buscar',
+        'findByTotal' => 'ventas.buscar',
+        'findByEstado' => 'ventas.buscar',
+        'findByIdUsuario' => 'ventas.buscar',
+    ];
+ }
+
+
     public function __construct(private VentaService $ventaService)
     {
     }

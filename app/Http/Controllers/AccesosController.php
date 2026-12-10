@@ -2,41 +2,35 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Concerns\AuthorizesWithPermissions;
 use App\Services\AccesoService;
 use App\Http\Requests\AccesosRequest;
 use Carbon\Carbon;
+use App\Http\Controllers\Concerns\AuthorizesWithPermissions;
 use Illuminate\Routing\Controllers\HasMiddleware;
 
 class AccesosController extends Controller implements HasMiddleware
 {
    use AuthorizesWithPermissions;
 
-   public static function permissions(): array
-   {
-    return [ 
-        'index' => 'productos.ver',
-        'show' => 'productos.crear',
-        'export' => 'productos.eliminar',
-        'store' => 'productos.editar',
-        'update' => 'productos.crear',
-        'destroy' => 'productos.eliminar',
-        'findByUsuario' => 'productos.eliminar',
-        'findByDispositivo' => 'productos.eliminar',
-        'findByNavegador' => 'productos.editar',
-        'findByUbicacion' => 'productos.ver',
-        'findByFecha' => 'productos.crear',
-        'findByEstado' => 'productos.editar',
+  
+  public static function permissions(): array
+  {
+    return [
+        'index' => 'accesos.ver',
+        'show' => 'accesos.ver_detalles',
 
-        //que metodo necesita que permiso primero hacer el config rol
+        'store' => 'accesos.crear',
+        'update' => 'accesos.editar',
+        'destroy' => 'accesos.eliminar',
 
+        'findByUsuario' => 'accesos.filtrar_por_usuario',
+        'findByDispositivo' => 'accesos.filtrar_por_dispositivo',
+        'findByNavegador' => 'accesos.filtrar_por_navegador',
+        'findByUbicacion' => 'accesos.filtrar_por_ubicacion',
+        'findByFecha' => 'accesos.filtrar_por_fecha',
+        'findByEstado' => 'accesos.filtrar_por_estado',
     ];
-   }
-
-
-
-
-
+  }
 
     public function __construct(private AccesoService $accesoService)
     {
