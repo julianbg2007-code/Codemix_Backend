@@ -15,12 +15,12 @@ class UsuarioSeeder extends Seeder
             'nombre_rol', 'Administrador'
         )->firstOrFail();
 
-        $vendedor = Rol::where(
-            'nombre_rol', 'cajero'
+        $cajero = Rol::where(
+            'nombre_rol', 'Cajero'
         )->firstOrFail();
 
-        $bodeguero = Rol::where(
-            'nombre_rol', 'Bodeguero'
+        $bodega = Rol::where(
+            'nombre_rol', 'Bodega'
         )->firstOrFail();
 
         Usuario::firstOrCreate(
@@ -35,29 +35,29 @@ class UsuarioSeeder extends Seeder
         );
 
         Usuario::firstOrCreate(
-            ['email' => 'vendedor@codemix.test'],
+            ['email' => 'cajero@codemix.test'],
             [
-                'nombre' => 'Vendedor Codemix',
+                'nombre' => 'Cajero Codemix',
                 'password' => Hash::make('Codemix123*'),
                 'estado' => 'activo',
                 'intentos' => 0,
-                'id_rol' => $vendedor->id_rol,
+                'id_rol' => $cajero->id_rol,
             ]
         );
 
         Usuario::firstOrCreate(
             ['email' => 'bodega@codemix.test'],
             [
-                'nombre' => 'Bodeguero Codemix',
+                'nombre' => 'Bodega Codemix',
                 'password' => Hash::make('Codemix123*'),
                 'estado' => 'activo',
                 'intentos' => 0,
-                'id_rol' => $bodeguero->id_rol,
+                'id_rol' => $bodega->id_rol,
             ]
         );
 
         Usuario::factory()->count(7)->create([
-            'id_rol' => $vendedor->id_rol,
+            'id_rol' => $cajero->id_rol,
         ]);
     }
 }

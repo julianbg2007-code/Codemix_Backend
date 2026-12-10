@@ -11,6 +11,7 @@ use Illuminate\Routing\Controllers\HasMiddleware;
 class ProductoController extends Controller implements HasMiddleware
 {
     use AuthorizesWithPermissions;
+    
 
 
   public static function permissions(): array

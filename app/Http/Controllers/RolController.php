@@ -10,6 +10,7 @@ use Illuminate\Routing\Controllers\HasMiddleware;
 class RolController extends Controller implements HasMiddleware
 {
     use AuthorizesWithPermissions;
+    
 
 
   public static function permissions(): array

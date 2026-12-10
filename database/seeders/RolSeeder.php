@@ -15,11 +15,11 @@ class RolSeeder extends Seeder
                 'descripcion' => 'Tiene acceso completo al sistema.',
             ],
             [
-                'nombre_rol' => 'Vendedor',
+                'nombre_rol' => 'Cajero',
                 'descripcion' => 'Se encarga de gestionar las ventas.',
             ],
             [
-                'nombre_rol' => 'Bodeguero',
+                'nombre_rol' => 'Bodega',
                 'descripcion' => 'Se encarga de gestionar el inventario.',
             ],
         ];
