@@ -180,7 +180,7 @@ Route::prefix('/v1/ventas/buscar')->group(function () {
     Route::get('/usuario/{id_usuario}', [VentaController::class, 'findByIdUsuario']);
 });
 
-});
+
 
 
 Route::apiResource('/v1/accesos', AccesosController::class);
@@ -197,3 +197,4 @@ Route::apiResource('/v1/roles', RolController::class);
 Route::apiResource('/v1/usuarios', UsuarioController::class);
 Route::apiResource('/v1/ventas', VentaController::class);
 
+});

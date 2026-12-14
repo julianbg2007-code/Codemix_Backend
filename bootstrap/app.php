@@ -1,9 +1,11 @@
+
 <?php
 
 use App\Http\Middleware\CheckPermission;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Middleware\HandleCors;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -13,9 +15,15 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+
+        // Asegurar que CORS se ejecute globalmente.
+        $middleware->prepend(HandleCors::class);
+
+        // Middleware personalizado de permisos.
         $middleware->alias([
             'permission' => CheckPermission::class,
         ]);
+
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
